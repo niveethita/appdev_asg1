@@ -1,0 +1,14 @@
+
+# Build files
+bin/
+obj/
+
+# Visual Studio user-specific files
+*.csproj.user
+*.suo
+
+# Visual Studio
+.vs/
+
+# Sensitive configuration
+appsettings.Development.json
