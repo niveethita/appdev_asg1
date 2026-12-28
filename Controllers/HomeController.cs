@@ -1,4 +1,5 @@
 using ad_asg1_niveethita.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
@@ -11,6 +12,7 @@ namespace ad_asg1_niveethita.Controllers
             return View();
         }
 
+        //[Authorize(Roles = "Student")]
         public IActionResult Privacy()
         {
             return View();
