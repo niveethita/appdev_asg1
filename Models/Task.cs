@@ -3,21 +3,20 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ad_asg1_niveethita.Models
 {
-    public enum TaskStatusOption {Pending, Ongoing, Completed}
-    public enum UrgencyLevel {Low, Medium, High}
+    public enum TaskStatusOption { Pending, Ongoing, Completed }
+    public enum UrgencyLevel { Low, Medium, High }
 
     [Table("Task")]
     public class TaskItem
     {
         [Key]
-        [StringLength(10)]
-        public string id { get; set; } = string.Empty;
+        public Guid id { get; set; } = Guid.NewGuid();
 
         [Required, StringLength(50)]
         public string taskname { get; set; } = string.Empty;
 
-        [Required, StringLength(10)]
-        public string courseid { get; set; } = string.Empty;
+        [Required]
+        public Guid courseid { get; set; }
 
         public string? description { get; set; }
 

@@ -1,14 +1,27 @@
 @model IEnumerable<ad_asg1_niveethita.Models.TaskItem>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Task List";
 }
 
-<h1>Index</h1>
+<h1>Task List</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+<div class="d-flex gap-2 mb-3">
+    <a asp-action="Create" class="btn btn-primary">+ New Task</a>
+    <a asp-controller="Courses" asp-action="Index" class="btn btn-2">View Courses</a>
+</div>
+
+<form asp-action="Index" method="get" class="d-flex gap-2 mb-3">
+    @Html.DropDownList("courseid", (SelectList)ViewBag.CourseList,
+        "All courses", new { @class = "form-select w-auto" })
+
+    @Html.DropDownList("status",
+        Html.GetEnumSelectList<ad_asg1_niveethita.Models.TaskStatusOption>(),
+        "All statuses", new { @class = "form-select w-auto" })
+
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a asp-action="Index" class="btn btn-secondary">Reset</a>
+</form>
 <table class="table">
     <thead>
         <tr>
@@ -52,7 +65,7 @@
                 @Html.DisplayFor(modelItem => item.urgency)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Course.id)
+                 @Html.DisplayFor(modelItem => item.Course.coursecode)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.id">Edit</a> |

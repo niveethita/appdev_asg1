@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261227085421_CreateTaskAndCourseTables";
+    public override string LastMigrationId => "20261230092444_AddYearToCourse";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -231,7 +231,12 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("ad_asg1_niveethita.Models.Course", b =>
             {
-                b.Property<string>("id")
+                b.Property<Guid>("id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("coursecode")
+                    .IsRequired()
                     .HasMaxLength(10)
                     .HasColumnType("nvarchar(10)");
 
@@ -240,9 +245,19 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(50)
                     .HasColumnType("nvarchar(50)");
 
+                b.Property<string>("description")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
                 b.Property<string>("lecturername")
                     .HasMaxLength(50)
                     .HasColumnType("nvarchar(50)");
+
+                b.Property<int>("semester")
+                    .HasColumnType("int");
+
+                b.Property<int>("year")
+                    .HasColumnType("int");
 
                 b.HasKey("id");
 
@@ -251,14 +266,12 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("ad_asg1_niveethita.Models.TaskItem", b =>
             {
-                b.Property<string>("id")
-                    .HasMaxLength(10)
-                    .HasColumnType("nvarchar(10)");
+                b.Property<Guid>("id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
 
-                b.Property<string>("courseid")
-                    .IsRequired()
-                    .HasMaxLength(10)
-                    .HasColumnType("nvarchar(10)");
+                b.Property<Guid>("courseid")
+                    .HasColumnType("uniqueidentifier");
 
                 b.Property<string>("description")
                     .HasColumnType("nvarchar(max)");

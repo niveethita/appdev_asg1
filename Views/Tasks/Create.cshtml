@@ -1,10 +1,10 @@
 @model ad_asg1_niveethita.Models.TaskItem
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Create Task";
 }
 
-<h1>Create</h1>
+<h1>Create Task</h1>
 
 <h4>TaskItem</h4>
 <hr />
@@ -12,11 +12,6 @@
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="id" class="control-label"></label>
-                <input asp-for="id" class="form-control" />
-                <span asp-validation-for="id" class="text-danger"></span>
-            </div>
             <div class="form-group">
                 <label asp-for="taskname" class="control-label"></label>
                 <input asp-for="taskname" class="form-control" />
@@ -38,12 +33,12 @@
             </div>
             <div class="form-group">
                 <label asp-for="status" class="control-label"></label>
-                <select asp-for="status" class="form-control"></select>
+                <select asp-for="status" class="form-control" asp-items="Html.GetEnumSelectList<ad_asg1_niveethita.Models.TaskStatusOption>()"></select>
                 <span asp-validation-for="status" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="urgency" class="control-label"></label>
-                <select asp-for="urgency" class="form-control"></select>
+                <select asp-for="urgency" class="form-control" asp-items="Html.GetEnumSelectList<ad_asg1_niveethita.Models.UrgencyLevel>()"></select>
                 <span asp-validation-for="urgency" class="text-danger"></span>
             </div>
             <div class="form-group">

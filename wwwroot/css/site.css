@@ -1,38 +1,202 @@
+/* Font */
+@import url('https://fonts.googleapis.com/css2?family=PT+Serif+Caption:ital@0;1&display=swap');
+
+/* Global settings */
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-.navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
-  outline: 2px solid #212529;
-  outline-offset: 2px;
-  border-radius: 2px;
-  box-shadow: none;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    font-family: 'PT Serif Caption', serif;
+    background-color: #FFE08C;
+    color: #343434;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Theme colours */
+:root {
+    --pink: #E36887;
+    --yellow: #FFE08C;
+    --light-pink: #FCE8ED;
+    --dark-pink: #C94E70;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* Main heading */
+h1 {
+    color: #343434;
 }
+
+/* Highlighted text */
+.text-primary {
+    color: var(--dark-pink) !important;
+}
+
+/* Primary buttons */
+.btn-primary {
+    background-color: var(--pink);
+    border-color: var(--pink);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+    .btn-primary:hover {
+        background-color: var(--dark-pink);
+        border-color: var(--dark-pink);
+        color: white;
+    }
+
+/* Secondary button */
+.btn-warning {
+    background-color: var(--yellow);
+    border-color: var(--yellow);
+    color: #343434;
+}
+
+/* Input focus */
+.btn:focus,
+.btn:active:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(227, 104, 135, 0.25);
+    border-color: var(--pink);
+}
+
+/* Navbar */
+header .navbar {
+    background-color: #593B2B !important;
+}
+
+header .navbar-brand,
+header .nav-link {
+    color: #FFF7DC !important;
+}
+
+    header .navbar-brand:hover,
+    header .nav-link:hover,
+    header .nav-link.active {
+        color: #F4A6B8 !important;
+    }
+
+header .navbar-toggler {
+    background-color: #FFF7DC;
+}
+
+/* Paragraphs */
+.text-muted {
+    color: #777 !important;
+}
+
+/* Form placeholders */
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* Table styling */
+.table {
+    background-color: #FFFDF7;
+    border-radius: 12px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    box-shadow: 0 3px 12px rgba(100, 75, 30, 0.08);
+}
+
+    /* Table header */
+    .table thead th {
+        background-color: #FFF1C2;
+        color: #59452D;
+        font-weight: 600;
+        padding: 14px 12px;
+        border-bottom: 2px solid #F3D98F;
+    }
+
+    /* Table body */
+    .table tbody td {
+        background-color: #FFFDF7;
+        color: #51483E;
+        padding: 14px 12px;
+        border-bottom: 1px solid #F3E8CC;
+        vertical-align: middle;
+    }
+
+    /* Hover effect */
+    .table tbody tr:hover td {
+        background-color: #FFF0F2;
+        transition: 0.2s ease;
+    }
+
+    /* Remove last row border */
+    .table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* Table links */
+    .table a {
+        color: #D65376;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .table a:hover {
+        color: #A83255;
+        text-decoration: underline;
+    }
+
+    /*filter*/
+    .form-select {
+        border-radius: 8px;
+        border: 1px solid #E8D5A5;
+        padding: 9px 40px 9px 12px;
+        background-color: #FFFDF7;
+        background-position: right 12px center;
+        background-size: 16px 12px;
+        min-height: 40px;
+        cursor: pointer;
+    }
+
+    .form-select:focus {
+        border-color: #E36887;
+        box-shadow: 0 0 0 0.2rem rgba(227, 104, 135, 0.15);
+    }
+
+    .btn-2 {
+    background-color: #FFF1C2;
+    border: 1px solid #e6d58a;
+    color: #4a3f10;
+}
+
+    .btn-2:hover {
+         background-color: #5C3A21;
+         border-color: #462B17;
+         color: #FFF8E7;
+    }
+
+footer.footer {
+    background-color: #593B2B;
+    color: #FFF7DC !important;
+    border-color: #593B2B !important;
+}
+
+    footer.footer a {
+        color: #FFF7DC;
+    }
+
+        footer.footer a:hover {
+            color: #F4A6B8;
+        }

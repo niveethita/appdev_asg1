@@ -1,9 +1,7 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ad_asg1_niveethita.Data;
 using ad_asg1_niveethita.Models;
@@ -22,11 +20,15 @@ namespace ad_asg1_niveethita.Controllers
         // GET: Courses
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Courses.ToListAsync());
+            var courses = await _context.Courses
+                .Include(c => c.Tasks)
+                .ToListAsync();
+
+            return View(courses);
         }
 
         // GET: Courses/Details/5
-        public async Task<IActionResult> Details(string id)
+        public async Task<IActionResult> Details(Guid? id)
         {
             if (id == null)
             {
@@ -35,6 +37,7 @@ namespace ad_asg1_niveethita.Controllers
 
             var course = await _context.Courses
                 .FirstOrDefaultAsync(m => m.id == id);
+
             if (course == null)
             {
                 return NotFound();
@@ -50,23 +53,29 @@ namespace ad_asg1_niveethita.Controllers
         }
 
         // POST: Courses/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("id,coursename,lecturername")] Course course)
+        public async Task<IActionResult> Create(
+            [Bind("coursename,coursecode,description,year,semester,lecturername")] Course course)
         {
+            // Ignore navigation collection validation if not submitted by the form
+            ModelState.Remove(nameof(Course.Tasks));
+
             if (ModelState.IsValid)
             {
+                course.id = Guid.NewGuid();
+
                 _context.Add(course);
                 await _context.SaveChangesAsync();
+
                 return RedirectToAction(nameof(Index));
             }
+
             return View(course);
         }
 
         // GET: Courses/Edit/5
-        public async Task<IActionResult> Edit(string id)
+        public async Task<IActionResult> Edit(Guid? id)
         {
             if (id == null)
             {
@@ -74,24 +83,29 @@ namespace ad_asg1_niveethita.Controllers
             }
 
             var course = await _context.Courses.FindAsync(id);
+
             if (course == null)
             {
                 return NotFound();
             }
+
             return View(course);
         }
 
         // POST: Courses/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, [Bind("id,coursename,lecturername")] Course course)
+        public async Task<IActionResult> Edit(
+            Guid id,
+            [Bind("id,coursename,coursecode,description,year,semester,lecturername")] Course course)
         {
             if (id != course.id)
             {
                 return NotFound();
             }
+
+            // Ignore navigation collection validation if not submitted by the form
+            ModelState.Remove(nameof(Course.Tasks));
 
             if (ModelState.IsValid)
             {
@@ -111,13 +125,15 @@ namespace ad_asg1_niveethita.Controllers
                         throw;
                     }
                 }
+
                 return RedirectToAction(nameof(Index));
             }
+
             return View(course);
         }
 
         // GET: Courses/Delete/5
-        public async Task<IActionResult> Delete(string id)
+        public async Task<IActionResult> Delete(Guid? id)
         {
             if (id == null)
             {
@@ -126,6 +142,7 @@ namespace ad_asg1_niveethita.Controllers
 
             var course = await _context.Courses
                 .FirstOrDefaultAsync(m => m.id == id);
+
             if (course == null)
             {
                 return NotFound();
@@ -137,19 +154,20 @@ namespace ad_asg1_niveethita.Controllers
         // POST: Courses/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(string id)
+        public async Task<IActionResult> DeleteConfirmed(Guid id)
         {
             var course = await _context.Courses.FindAsync(id);
+
             if (course != null)
             {
                 _context.Courses.Remove(course);
+                await _context.SaveChangesAsync();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CourseExists(string id)
+        private bool CourseExists(Guid id)
         {
             return _context.Courses.Any(e => e.id == id);
         }

@@ -1,10 +1,10 @@
 @model ad_asg1_niveethita.Models.TaskItem
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "TaskDetails";
 }
 
-<h1>Details</h1>
+<h1>Task Details</h1>
 
 <div>
     <h4>TaskItem</h4>
@@ -43,8 +43,8 @@
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Course)
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Course.id)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Course.coursecode)
         </dd>
     </dl>
 </div>

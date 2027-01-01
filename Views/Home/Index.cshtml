@@ -1,19 +1,17 @@
-﻿
-@{
+﻿@{
     ViewData["Title"] = "Home";
 }
 
-<section class="text-center py-5">
+<section class="text-start py-5">
     <div class="container py-5">
 
         <h1 class="display-3 fw-bold">
-            Stay Organised.<br />
+            No Last Minute Rush.<br />
             <span class="text-primary">Stay Ahead.</span>
         </h1>
 
         <p class="lead text-muted mt-3 mb-4">
-            Manage your university courses, track assignments
-            and stay on top of every deadline with TaskTrack.
+            Track your assignments and stay on top of every deadline.
         </p>
 
         <a asp-controller="Tasks"
@@ -24,11 +22,9 @@
 
         <a asp-controller="Courses"
            asp-action="Index"
-           class="btn btn-primary btn-lg px-4 me-2">
+           class="btn btn-primary btn-lg px-4">
             View Courses
         </a>
 
     </div>
 </section>
-
-

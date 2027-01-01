@@ -1,41 +1,46 @@
 @model IEnumerable<ad_asg1_niveethita.Models.Course>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Course List";
 }
 
-<h1>Index</h1>
+<h1>Courses</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+<div class="d-flex gap-2 mb-3">
+    <a asp-action="Create" class="btn btn-primary">+ New Course</a>
+    <a asp-controller="Tasks" asp-action="Index" class="btn btn-2">View Tasks</a>
+</div>
+
 <table class="table">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.coursename)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.lecturername)
-            </th>
-            <th></th>
+            <th>Course Code</th>
+            <th>Course Name</th>
+            <th>Description</th>
+            <th>Year / Semester</th>
+            <th>Lecturer Name</th>
+            <th>Total Tasks</th>
+            <th>Actions</th>
         </tr>
     </thead>
+
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.coursename)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.lecturername)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.id">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.coursecode)</td>
+                <td>@Html.DisplayFor(modelItem => item.coursename)</td>
+                <td>@Html.DisplayFor(modelItem => item.description)</td>
+                <td>@($"y{item.year}s{item.semester}")</td>
+                <td>@Html.DisplayFor(modelItem => item.lecturername)</td>
+                <td>@(item.Tasks?.Count ?? 0)</td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.id">Delete</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
